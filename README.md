@@ -33,12 +33,16 @@ Figures cover all data, with no filters applied.
 ## DAX measures
 
 ```DAX
-Total Sales        = SUM(financials[Sales])
-Total Profit       = SUM(financials[Profit])
-Total Discount     = SUM(financials[Discounts])
-Total Unit Sold    = SUM(financials[Units Sold])
-Total Transactions = COUNTROWS(financials)
-Total COGS         = SUM(financials[COGS])
+Date                 = CALENDAR(DATE(2013,1,1), DATE(2014,12,31))
+Previous Month Sales = CALCULATE([Total Sales], DATEADD('Date'[Date], -1, MONTH))
+Sales MoM Change     = IF(NOT ISBLANK([Total Sales]) && NOT ISBLANK([Previous Month Sales]),[Total Sales] - [Previous Month Sales])
+Sales MoM %          = DIVIDE([Sales MoM Change], [Previous Month Sales])
+Total Sales          = SUM(financials[Sales])
+Total Profit         = SUM(financials[Profit])
+Total Discount       = SUM(financials[Discounts])
+Total Unit Sold      = SUM(financials[Units Sold])
+Total Transactions   = COUNTROWS(financials)
+Total COGS           = SUM(financials[COGS])
 ```
 
 `Total Transactions` counts rows in the sample table.
